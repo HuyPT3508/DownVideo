@@ -1,0 +1,685 @@
+:root {
+  --bg-color: hsl(222, 25%, 8%);
+  --card-bg: hsla(222, 20%, 13%, 0.7);
+  --card-border: hsla(222, 20%, 22%, 0.5);
+  --text-primary: hsl(0, 0%, 96%);
+  --text-secondary: hsl(220, 12%, 68%);
+  
+  --primary-start: hsl(263, 90%, 62%);
+  --primary-end: hsl(292, 84%, 57%);
+  --accent-color: hsl(190, 90%, 50%);
+  
+  --success-color: hsl(142, 72%, 45%);
+  --error-color: hsl(354, 76%, 55%);
+  --warning-color: hsl(38, 92%, 50%);
+  --info-color: hsl(210, 85%, 55%);
+  
+  --font-title: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --border-radius: 16px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Background glowing elements */
+.bg-glow {
+  position: absolute;
+  top: -10%;
+  left: 10%;
+  width: 50vw;
+  height: 50vw;
+  background: radial-gradient(circle, hsla(263, 90%, 62%, 0.15) 0%, rgba(0,0,0,0) 70%);
+  filter: blur(80px);
+  z-index: -1;
+  pointer-events: none;
+  animation: floatGlow 15s ease-in-out infinite alternate;
+}
+
+@keyframes floatGlow {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(10%, 10%) scale(1.1);
+  }
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  padding: 40px 20px;
+  margin: 0 auto;
+  z-index: 1;
+}
+
+/* Header */
+.app-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.logo-icon {
+  width: 40px;
+  height: 40px;
+  color: var(--accent-color);
+  filter: drop-shadow(0 0 10px hsla(190, 90%, 50%, 0.4));
+  animation: pulseLogo 3s ease-in-out infinite;
+}
+
+@keyframes pulseLogo {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); filter: drop-shadow(0 0 15px hsla(190, 90%, 50%, 0.6)); }
+}
+
+.app-header h1 {
+  font-family: var(--font-title);
+  font-size: 2.5rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--text-primary) 30%, var(--text-secondary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.5px;
+}
+
+.tagline {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  font-weight: 400;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Main Layout Grid */
+.grid-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 30px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .grid-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Glass Cards */
+.card {
+  background: var(--card-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--card-border);
+  border-radius: var(--border-radius);
+  padding: 30px;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.3);
+  transition: var(--transition);
+}
+
+.card:hover {
+  border-color: hsla(222, 20%, 30%, 0.6);
+  box-shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.4);
+}
+
+.card h2 {
+  font-family: var(--font-title);
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-primary);
+  border-left: 4px solid var(--accent-color);
+  padding-left: 12px;
+}
+
+/* Inputs & Form styling */
+.input-group {
+  margin-bottom: 20px;
+}
+
+.input-group label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.required {
+  color: var(--error-color);
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-wrapper input {
+  width: 100%;
+  padding: 14px 16px;
+  background-color: hsla(222, 20%, 8%, 0.6);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  transition: var(--transition);
+}
+
+.input-wrapper input:focus {
+  outline: none;
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 3px hsla(190, 90%, 50%, 0.15);
+  background-color: hsla(222, 20%, 8%, 0.9);
+}
+
+.input-wrapper input::placeholder {
+  color: hsl(220, 8%, 35%);
+}
+
+.helper-text {
+  display: block;
+  font-size: 0.8rem;
+  color: hsl(220, 8%, 50%);
+  margin-top: 6px;
+  line-height: 1.4;
+}
+
+.file-ext {
+  position: absolute;
+  right: 16px;
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 0.9rem;
+  pointer-events: none;
+}
+
+#filename {
+  padding-right: 60px; /* Make space for extension */
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 24px;
+  font-family: var(--font-title);
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  transition: var(--transition);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary-start), var(--primary-end));
+  color: white;
+  box-shadow: 0 4px 15px -3px hsla(278, 80%, 50%, 0.4);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px -3px hsla(278, 80%, 50%, 0.6);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-danger {
+  background-color: hsla(354, 76%, 55%, 0.1);
+  border: 1px solid hsla(354, 76%, 55%, 0.3);
+  color: var(--error-color);
+}
+
+.btn-danger:hover {
+  background-color: var(--error-color);
+  color: white;
+  box-shadow: 0 4px 15px -3px hsla(354, 76%, 55%, 0.4);
+}
+
+.btn-secondary {
+  background-color: hsla(220, 12%, 68%, 0.1);
+  border: 1px solid hsla(220, 12%, 68%, 0.2);
+  color: var(--text-primary);
+}
+
+.btn-secondary:hover {
+  background-color: hsla(220, 12%, 68%, 0.2);
+}
+
+.btn-icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* Guide Card */
+.guide-steps {
+  list-style: none;
+}
+
+.guide-steps li {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.step-num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary-start), var(--primary-end));
+  color: white;
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.guide-steps strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.guide-steps div {
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+}
+
+kbd {
+  background-color: hsla(220, 12%, 20%, 0.7);
+  border: 1px solid hsla(220, 12%, 35%, 0.5);
+  border-radius: 4px;
+  box-shadow: 0 2px 0 hsla(220, 12%, 10%, 0.8);
+  color: var(--text-primary);
+  display: inline-block;
+  font-size: 0.8rem;
+  font-family: monospace;
+  font-weight: 600;
+  padding: 2px 6px;
+  margin: 0 2px;
+}
+
+.highlight-code {
+  background-color: hsla(190, 90%, 50%, 0.1);
+  color: var(--accent-color);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.guide-footer {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--card-border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+.info-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: var(--accent-color);
+}
+
+.guide-footer code {
+  color: var(--text-primary);
+  font-family: monospace;
+  background-color: hsla(222, 20%, 8%, 0.6);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* Status & Progress UI */
+.status-guide-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.card-header-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.card-header-status h2 {
+  margin-bottom: 0;
+}
+
+.badge {
+  display: inline-flex;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-family: var(--font-title);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.badge-initializing {
+  background-color: hsla(210, 85%, 55%, 0.15);
+  color: var(--info-color);
+  border: 1px solid hsla(210, 85%, 55%, 0.3);
+}
+
+.badge-analyzing {
+  background-color: hsla(38, 92%, 50%, 0.15);
+  color: var(--warning-color);
+  border: 1px solid hsla(38, 92%, 50%, 0.3);
+}
+
+.badge-downloading {
+  background-color: hsla(190, 90%, 50%, 0.15);
+  color: var(--accent-color);
+  border: 1px solid hsla(190, 90%, 50%, 0.3);
+}
+
+.badge-completed {
+  background-color: hsla(142, 72%, 45%, 0.15);
+  color: var(--success-color);
+  border: 1px solid hsla(142, 72%, 45%, 0.3);
+}
+
+.badge-failed {
+  background-color: hsla(354, 76%, 55%, 0.15);
+  color: var(--error-color);
+  border: 1px solid hsla(354, 76%, 55%, 0.3);
+}
+
+.badge-cancelled {
+  background-color: hsla(220, 12%, 68%, 0.15);
+  color: var(--text-secondary);
+  border: 1px solid hsla(220, 12%, 68%, 0.3);
+}
+
+.progress-section {
+  margin-bottom: 24px;
+}
+
+.progress-bar-container {
+  height: 10px;
+  background-color: hsla(222, 20%, 8%, 0.6);
+  border-radius: 5px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary-start), var(--primary-end));
+  border-radius: 5px;
+  transition: width 0.4s cubic-bezier(0.1, 0.8, 0.3, 1);
+  box-shadow: 0 0 10px hsla(292, 84%, 57%, 0.5);
+}
+
+.progress-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.speed-indicator {
+  font-size: 0.9rem;
+  color: var(--accent-color);
+  background-color: hsla(190, 90%, 50%, 0.1);
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stat-item {
+  background-color: hsla(222, 20%, 8%, 0.4);
+  border: 1px solid var(--card-border);
+  padding: 14px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+
+.stat-value {
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--text-primary);
+}
+
+.file-info-box {
+  background-color: hsla(222, 20%, 8%, 0.4);
+  border: 1px solid var(--card-border);
+  padding: 12px 16px;
+  border-radius: 10px;
+  margin-bottom: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.file-info-label {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.file-info-value {
+  font-family: monospace;
+  font-size: 0.9rem;
+  color: var(--accent-color);
+  word-break: break-all;
+  text-align: right;
+}
+
+.error-box {
+  background-color: hsla(354, 76%, 55%, 0.1);
+  border: 1px solid hsla(354, 76%, 55%, 0.2);
+  color: var(--error-color);
+  padding: 14px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  margin-bottom: 24px;
+  word-break: break-all;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+/* Footer styling */
+.app-footer {
+  margin-top: 60px;
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+/* Spinner Animation */
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Custom Checkbox */
+.checkbox-group {
+  margin-bottom: 24px;
+}
+
+.checkbox-container {
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding-left: 32px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  user-select: none;
+  transition: var(--transition);
+}
+
+.checkbox-container:hover {
+  color: var(--text-primary);
+}
+
+.checkbox-container input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.checkmark {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  height: 20px;
+  width: 20px;
+  background-color: hsla(222, 20%, 8%, 0.6);
+  border: 1px solid var(--card-border);
+  border-radius: 6px;
+  transition: var(--transition);
+}
+
+.checkbox-container:hover input ~ .checkmark {
+  border-color: var(--text-secondary);
+}
+
+.checkbox-container input:checked ~ .checkmark {
+  background: linear-gradient(135deg, var(--primary-start), var(--primary-end));
+  border-color: transparent;
+  box-shadow: 0 0 10px hsla(292, 84%, 57%, 0.4);
+}
+
+.checkmark:after {
+  content: "";
+  position: absolute;
+  display: none;
+}
+
+.checkbox-container input:checked ~ .checkmark:after {
+  display: block;
+}
+
+.checkbox-container .checkmark:after {
+  left: 7px;
+  top: 3px;
+  width: 5px;
+  height: 10px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* Custom Dropdown / Select styling */
+.input-wrapper select {
+  width: 100%;
+  padding: 14px 16px;
+  background-color: hsla(222, 20%, 8%, 0.6);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  transition: var(--transition);
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(220,220,220)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 16px;
+  padding-right: 40px;
+}
+
+.input-wrapper select:focus {
+  outline: none;
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 3px hsla(190, 90%, 50%, 0.15);
+  background-color: hsla(222, 20%, 8%, 0.9);
+}
+
+.input-wrapper select option {
+  background-color: hsl(222, 25%, 8%);
+  color: var(--text-primary);
+  padding: 10px;
+}
+
+.warning-text {
+  color: var(--warning-color) !important;
+  font-weight: 500;
+  margin-top: 8px;
+}
+
+

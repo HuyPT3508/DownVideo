@@ -1,0 +1,12 @@
+# Ignore downloads directories
+downloads/
+khoi/downloads/
+
+# Ignore temporary HLS segment assembly folders
+temp_*/
+khoi/temp_*/
+
+# Ignore OS files
+.DS_Store
+Thumbs.db
+desktop.ini

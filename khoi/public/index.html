@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StreamGrabber (Khôi Edition) - Tải Video M3U8 Siêu Tốc</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="bg-glow"></div>
+  
+  <div class="container">
+    <header class="app-header">
+      <div class="logo">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="logo-icon">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="7 10 12 15 17 10" />
+          <line x1="12" y1="15" x2="12" y2="3" />
+        </svg>
+        <h1>StreamGrabber <span class="edition-badge">Khôi Edition</span></h1>
+      </div>
+      <p class="tagline">Bản tối ưu hóa đặc biệt cho Laptop Precision M4700 & Card đồ họa Onboard Intel QSV</p>
+    </header>
+
+    <main class="app-main">
+      <div class="grid-layout">
+        <!-- Form Section -->
+        <section class="card form-card">
+          <h2>Cấu hình tải xuống</h2>
+          <form id="download-form">
+            <div class="input-group">
+              <label for="stream-url">Đường dẫn Stream (M3U8) <span class="required">*</span></label>
+              <div class="input-wrapper">
+                <input type="url" id="stream-url" placeholder="https://example.com/stream/index.m3u8" required autocomplete="off">
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label for="referer-url">Trang web nguồn (Referer / Origin)</label>
+              <div class="input-wrapper">
+                <input type="url" id="referer-url" placeholder="https://phimmoichillmovie.net/" autocomplete="off">
+              </div>
+              <small class="helper-text">Rất quan trọng! Hầu hết các trang phim sẽ chặn tải (lỗi 403 Forbidden) nếu không nhập đúng địa chỉ trang web gốc.</small>
+            </div>
+
+            <div class="input-group">
+              <label for="filename">Tên file lưu trữ</label>
+              <div class="input-wrapper">
+                <input type="text" id="filename" placeholder="Ten_Phim_Tap_01" autocomplete="off">
+                <span class="file-ext">.mp4</span>
+              </div>
+            </div>
+
+            <div class="checkbox-group">
+              <label class="checkbox-container">
+                <input type="checkbox" id="clean-ads" checked>
+                <span class="checkmark"></span>
+                Tự động loại bỏ quảng cáo chèn ngang (Ad-Block)
+              </label>
+            </div>
+
+            <div class="input-group">
+              <label for="resolution-select">Độ phân giải xuất ra</label>
+              <div class="input-wrapper">
+                <select id="resolution-select" autocomplete="off">
+                  <option value="original" selected>Gốc (Không nén lại, tải siêu tốc ⚡)</option>
+                  <option value="2k">Upscale lên 2K (1440p - Tăng tốc Intel QSV 🚀)</option>
+                  <option value="4k">Upscale lên 4K (2160p - Tăng tốc Intel QSV 🚀)</option>
+                </select>
+              </div>
+              <small class="helper-text warning-text hidden" id="upscale-warning">⚠️ Chú ý: Việc ép độ phân giải lên 2K/4K sẽ tự động sử dụng **Intel Quick Sync Video (QSV)** trên GPU onboard để mã hóa. Nếu chạy bằng CPU dự phòng, hệ thống sẽ tự giới hạn tối đa **4 luồng** để laptop của bạn chạy mát mẻ, không bị quá nhiệt.</small>
+            </div>
+
+            <button type="submit" id="submit-btn" class="btn btn-primary">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="btn-icon">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="8 12 12 16 16 12"/>
+                <line x1="12" y1="8" x2="12" y2="16"/>
+              </svg>
+              Bắt đầu tải xuống
+            </button>
+          </form>
+        </section>
+
+        <!-- Guide & Status Section -->
+        <div class="status-guide-stack">
+          <!-- Download Progress Card (Hidden by default) -->
+          <section id="progress-card" class="card progress-card hidden">
+            <div class="card-header-status">
+              <h2>Đang xử lý</h2>
+              <span id="status-badge" class="badge badge-initializing">Khởi tạo</span>
+            </div>
+            
+            <div class="progress-section">
+              <div class="progress-bar-container">
+                <div id="progress-bar" class="progress-bar" style="width: 0%"></div>
+              </div>
+              <div class="progress-meta">
+                <span id="progress-percentage">0%</span>
+                <span id="download-speed" class="speed-indicator">0.00x</span>
+              </div>
+            </div>
+
+            <div class="stats-grid">
+              <div class="stat-item">
+                <div class="stat-label">Thời gian đã chạy</div>
+                <div id="stat-time" class="stat-value">00:00:00</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-label">Dung lượng đã tải</div>
+                <div id="stat-size" class="stat-value">0 MB</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-label">Dự kiến xong (ETA)</div>
+                <div id="stat-eta" class="stat-value">--:--:--</div>
+              </div>
+            </div>
+
+            <div class="file-info-box">
+              <div class="file-info-label">Đang lưu thành:</div>
+              <div id="output-filename" class="file-info-value">video_stream.mp4</div>
+            </div>
+
+            <div id="error-message" class="error-box hidden"></div>
+
+            <div class="action-buttons">
+              <button id="cancel-btn" class="btn btn-danger">Hủy tải xuống</button>
+              <button id="reset-btn" class="btn btn-secondary hidden">Tải video khác</button>
+            </div>
+          </section>
+
+          <!-- Guide Card -->
+          <section class="card guide-card">
+            <h2>Hướng dẫn lấy link M3U8 từ trình duyệt</h2>
+            <ol class="guide-steps">
+              <li>
+                <span class="step-num">1</span>
+                <div>
+                  <strong>Mở trang xem phim</strong> và chuẩn bị phát video.
+                </div>
+              </li>
+              <li>
+                <span class="step-num">2</span>
+                <div>
+                  Nhấn phím <kbd>F12</kbd> (hoặc chuột phải chọn <strong>Kiểm tra</strong>) để mở công cụ nhà phát triển.
+                </div>
+              </li>
+              <li>
+                <span class="step-num">3</span>
+                <div>
+                  Chọn tab <strong>Mạng lưới (Network)</strong> ở trên thanh công cụ.
+                </div>
+              </li>
+              <li>
+                <span class="step-num">4</span>
+                <div>
+                  Nhập chữ <code class="highlight-code">m3u8</code> vào ô lọc (filter).
+                </div>
+              </li>
+              <li>
+                <span class="step-num">5</span>
+                <div>
+                  Bấm nút play video. Copy link address có dạng <code class="highlight-code">index.m3u8</code> rồi dán vào form cấu hình bên trái.
+                </div>
+              </li>
+            </ol>
+            <div class="guide-footer">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="info-icon">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="12" y1="16" x2="12" y2="12"/>
+                <line x1="12" y1="8" x2="12.01" y2="8"/>
+              </svg>
+              <span>Thư mục lưu trữ: <code>e:\vsc\video\khoi\downloads</code></span>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="app-footer">
+      <p>StreamGrabber &copy; 2026 - Bản tối ưu hóa đặc biệt dành riêng cho Khôi Precision M4700.</p>
+    </footer>
+  </div>
+</body>
+</html>
